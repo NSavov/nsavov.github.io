@@ -57,8 +57,9 @@
     <p>I am a fourth-year PhD student at <a href="https://insait.ai/">INSAIT</a>, advised by <a href="https://insait.ai/prof-luc-van-gool/">Prof. Luc Van Gool</a>, working on <strong>video world models</strong>. My research focuses on how these models represent and update their world state, to support spatial and temporal consistency, realistic dynamics, reasoning, generalizability and controllability. I have been exploring panoramic grounding, history compression, language state and generative camera control. I have co-organized the workshops <a href="https://theworldinsidevideomodels.github.io/"><em>The World Inside Video Models</em></a> (ICLR 2027) and <a href="https://neurips.cc/virtual/2025/workshop/109532"><em>Embodied World Models for Decision Making</em></a> (NeurIPS 2025). I have also served on the scientific committee of the International Olympiad in Artificial Intelligence (2024) and supervised five Master&rsquo;s theses and one Bachelor&rsquo;s thesis.</p>
     <p>Before my PhD, I was a scientific researcher at 3DUniversum in Amsterdam, working on face manipulation and analysis, relighting, 3D scene reconstruction and computational photography. I hold an MSc in Artificial Intelligence (cum laude) from the University of Amsterdam and a BSc in Computer Science from Sofia University.</p>
     <div class="links">
-      <a href="mailto:nedko.savov@insait.ai">Email</a>
+      <a href="https://scholar.google.com/citations?user=6zIcUgkAAAAJ&amp;hl=en">Scholar</a>
       <a href="https://www.linkedin.com/in/nedko-savov">LinkedIn</a>
+      <a class="email" href="#" data-u="vovas.okden" data-d="ia.tiasni">Email</a>
       <a href="https://insait.ai/nedko-savov/">INSAIT</a>
     </div>
   </div>
@@ -200,6 +201,9 @@
 
 </main>
 <script>
+// email is stored reversed and in pieces so crawlers that do not run JS cannot harvest it
+var em = document.querySelector(".email"), rev = function (x) { return x.split("").reverse().join(""); };
+em.href = "mailto:" + rev(em.dataset.u) + "@" + rev(em.dataset.d);
 document.querySelector(".theme").onclick = function () {
   var r = document.documentElement;
   var dark = (r.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
