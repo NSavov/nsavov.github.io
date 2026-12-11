@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nedko Savov</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:linear-gradient(160deg,#eef0ff 0%,#f7eef8 50%,#fdf1ec 100%); --text:#1f1d3a; --muted:#66638a; --accent:#e5664a; --line:#ddd3e6; --panel:rgba(255,255,255,.6); }
+  :root[data-theme="dark"] { --bg:linear-gradient(160deg,#15142a 0%,#1c1628 50%,#231a22 100%); --text:#ecebf7; --muted:#a3a0c2; --accent:#ff9b85; --line:#35314f; --panel:rgba(255,255,255,.05); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:linear-gradient(160deg,#15142a 0%,#1c1628 50%,#231a22 100%); --text:#ecebf7; --muted:#a3a0c2; --accent:#ff9b85; --line:#35314f; --panel:rgba(255,255,255,.05); } }
+  * { box-sizing:border-box; }
+  html, body { background:var(--bg) fixed; }
+  body { margin:0; color:var(--text); font:16px/1.55 "Inter Tight", system-ui, sans-serif; }
+  main { position:relative; max-width:1200px; margin:0 auto; padding:64px 40px; }
+  a { color:inherit; text-decoration:none; }
+  .theme { position:absolute; top:24px; right:40px; padding:0; border:0; border-bottom:2px solid var(--accent); background:none; color:var(--text); font:500 14px "Inter Tight", system-ui, sans-serif; cursor:pointer; }
+  .theme:hover { color:var(--accent); }
+  .theme::before { content:"Dark mode"; }
+  :root[data-theme="dark"] .theme::before { content:"Light mode"; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .theme::before { content:"Light mode"; } }
+  .intro { display:grid; grid-template-columns:340px 1fr; gap:56px; align-items:end; }
+  .intro img { width:100%; }
+  h1 { margin:0 0 6px; font-size:64px; line-height:.95; font-weight:700; letter-spacing:-0.04em; }
+  .role { margin:0 0 28px; font-size:20px; color:var(--muted); }
+  .intro p { margin:0 0 14px; max-width:640px; }
+  .links { display:flex; gap:28px; margin-top:28px; font-weight:500; }
+  .intro p a { border-bottom:1px solid var(--accent); } .intro p a:hover { color:var(--accent); }
+  .links a { border-bottom:2px solid var(--accent); } .links a:hover { color:var(--accent); }
+  h2 { margin:56px 0 8px; font-size:40px; font-weight:700; letter-spacing:-0.03em; }
+  .pub { display:grid; grid-template-columns:380px 1fr 150px; grid-template-rows:auto auto 1fr; column-gap:32px; row-gap:8px; padding:32px 0; border-top:1px solid var(--line); }
+  .pub > div:nth-child(2) { display:contents; }
+  .pub.first { background:var(--panel); margin:0 -24px; padding:32px 24px; }
+  .thumb { grid-row:1 / span 3; aspect-ratio:16/10; overflow:hidden; }
+  .thumb img { width:100%; height:100%; object-fit:contain; display:block; }
+  .pub h3, .authors, .desc { grid-column:2; }
+  .pub h3 { grid-row:1; margin:0; font-size:22px; font-weight:700; line-height:1.2; letter-spacing:-0.02em; }
+  .pub h3 a:hover { color:var(--accent); text-decoration:underline; }
+  .authors { grid-row:2; margin:0; color:var(--muted); } .authors b, .venue { color:var(--accent); }
+  .venue { grid-column:3; grid-row:1; margin:0; font-weight:700; text-align:right; }
+  .desc { grid-row:3; margin:0; }
+  footer { margin-top:24px; padding-top:24px; border-top:1px solid var(--line); font-size:14px; }
+  @media (max-width:800px) { main { padding:40px 16px; } .theme { top:12px; right:16px; } .intro { grid-template-columns:1fr; gap:28px; } h1 { font-size:56px; }
+    .pub { display:block; } .pub.first { margin:0 -16px; padding:24px 16px; } .thumb { margin-bottom:16px; } .venue { text-align:left; margin:6px 0; } .desc { margin-top:8px; } }
+</style>
+<script>try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<main>
+<button class="theme" type="button" aria-label="Toggle dark mode"></button>
+
+<section class="intro">
+  <img src="photo.jpg" alt="Nedko Savov">
+  <div>
+    <h1>Nedko Savov</h1>
+    <p class="role">Computer Vision Doctoral Researcher at INSAIT, Sofia University</p>
+    <p>I am a fourth-year PhD student at <a href="https://insait.ai/">INSAIT</a>, advised by <a href="https://insait.ai/prof-luc-van-gool/">Prof. Luc Van Gool</a>, working on <strong>video world models</strong>. My research focuses on how these models represent and update their world state, to support spatial and temporal consistency, realistic dynamics, reasoning, generalizability and controllability. I have been exploring panoramic grounding, history compression, language state and generative camera control. I have co-organized the workshops <a href="https://theworldinsidevideomodels.github.io/"><em>The World Inside Video Models</em></a> (ICLR 2027) and <a href="https://neurips.cc/virtual/2025/workshop/109532"><em>Embodied World Models for Decision Making</em></a> (NeurIPS 2025). I have also served on the scientific committee of the International Olympiad in Artificial Intelligence (2024) and supervised five Master&rsquo;s theses and one Bachelor&rsquo;s thesis.</p>
+    <p>Before my PhD, I was a scientific researcher at 3DUniversum in Amsterdam, working on face manipulation and analysis, relighting, 3D scene reconstruction and computational photography. I hold an MSc in Artificial Intelligence (cum laude) from the University of Amsterdam and a BSc in Computer Science from Sofia University.</p>
+    <div class="links">
+      <a href="mailto:nedko.savov@insait.ai">Email</a>
+      <a href="https://www.linkedin.com/in/nedko-savov">LinkedIn</a>
+      <a href="https://insait.ai/nedko-savov/">INSAIT</a>
+    </div>
+  </div>
+</section>
+
+<h2>Research</h2>
+
+<article class="pub first">
+  <div class="thumb"><img src="images/journey.gif" alt="" loading="lazy" onerror="this.remove()"></div>
+  <div>
+    <h3><a href="https://journey.insait.ai">Journey Dataset: Connecting Scenes and Motion Along a 400km Walk</a></h3>
+    <p class="authors"><b>N. Savov</b>, S. Dey, L. Venturoli, D. P. Paudel, X. Wang, L. Van Gool</p>
+    <p class="venue">arXiv 2026</p>
+    <p class="desc">A 430 km pedestrian dataset pairing 103 hours of egocentric video with synchronized 360° panoramas. It provides real-world grounding for world models and supports long-horizon SLAM and cross-view localization.</p>
+  </div>
+</article>
+
+<article class="pub">
+  <div class="thumb"><img src="images/panopact.png" alt="" loading="lazy" onerror="this.remove()"></div>
+  <div>
+    <h3><a href="https://arxiv.org/abs/2612.08809">PanoPact: Grounding Video World Models with Panoramic Memory</a></h3>
+    <p class="authors">V. Tipkemper, <b>N. Savov</b>, L. Van Gool, D. Cremers, X. Wang</p>
+    <p class="venue">arXiv 2026</p>
+    <p class="desc">Panoramas generated from video serve as a persistent scene memory, keeping world models consistent when they generate previously unobserved parts of the scene.</p>
+  </div>
+</article>
+
+<article class="pub first">
+  <div class="thumb"><img src="images/momentum.png" alt="" loading="lazy" onerror="this.remove()"></div>
+  <div>
+    <h3><a href="https://arxiv.org/abs/2610.23423">Momentum: Persistent Dynamics for Video World Models</a></h3>
+    <p class="authors"><b>N. Savov</b>, S. M. Ailuro, D. P. Paudel, Y. Du, X. Wang, L. Van Gool</p>
+    <p class="venue">arXiv 2026</p>
+    <p class="desc">Video world models tend to forget what happens to objects once they leave the view. Momentum keeps track of out-of-view scene dynamics so that the world stays consistent when the camera returns.</p>
+  </div>
+</article>
+
+<article class="pub">
+  <div class="thumb"><img src="images/statecraft.gif" alt="" loading="lazy" onerror="this.remove()"></div>
+  <div>
+    <h3><a href="https://statecraft.insait.ai/">StateCraft: Augmenting Video World Models with Abstract-State Reasoning</a></h3>
+    <p class="authors">L. Venturoli, <b>N. Savov</b>, X. Wang, M. Pollefeys, L. Van Gool</p>
+    <p class="venue">arXiv 2026</p>
+    <p class="desc">Augments video world models with reasoning over an abstract world state, so that actions and their effects remain consistent over long horizons.</p>
+  </div>
+</article>
+
+<article class="pub">
+  <div class="thumb"><img src="images/exo2egosyn.png" alt="" loading="lazy" onerror="this.remove()"></div>
+  <div>
+    <h3><a href="https://arxiv.org/abs/2511.20186">Exo2EgoSyn: Unlocking Foundation Video Generation Models for Exo-to-Ego Video Synthesis</a></h3>
+    <p class="authors">M. Mahdi, Y. Fu, <b>N. Savov</b>, J. Pan, D. P. Paudel, L. Van Gool</p>
+    <p class="venue">ECCV Workshops 2026</p>
+    <p class="desc">Adapts pretrained foundation video generators to synthesize egocentric video from third-person recordings of the same scene.</p>
+  </div>
+</article>
+
+<article class="pub">
+  <div class="thumb"><img src="images/weather.gif" alt="" loading="lazy" onerror="this.remove()"></div>
+  <div>
+    <h3><a href="https://arxiv.org/abs/2606.29020">Semantic-Aware, Physics-Informed, Geometry-Grounded Weather Video Synthesis</a></h3>
+    <p class="authors">C. Qian, <b>N. Savov</b>, L. Kong, Y. Jin, R. Song, W. Li, Z. Zhong, J. Ma, G. Markkula, L. Van Gool</p>
+    <p class="venue">ECCV 2026</p>
+    <p class="desc">Adds controllable, physically grounded weather effects to existing videos while preserving the original scene structure and motion.</p>
+  </div>
+</article>
+
+<article class="pub">
+  <div class="thumb"><img src="images/exo2ego.gif" alt="" loading="lazy" onerror="this.remove()"></div>
+  <div>
+    <h3><a href="https://arxiv.org/abs/2604.13793">From Synchrony to Sequence: Exo-to-Ego Generation via Interpolation</a></h3>
+    <p class="authors">M. Mahdi, <b>N. Savov</b>, D. P. Paudel, L. Van Gool</p>
+    <p class="venue">ECCV 2026</p>
+    <p class="desc">Generates first-person (ego) video from third-person (exo) footage by interpolating between synchronized exo and ego views into one continuous signal, allowing diffusion sequence models to perform the translation.</p>
+  </div>
+</article>
+
+<article class="pub first">
+  <div class="thumb"><img src="images/statespacediffuser.gif" alt="" loading="lazy" onerror="this.remove()"></div>
+  <div>
+    <h3><a href="https://insait-institute.github.io/StateSpaceDiffuser/">StateSpaceDiffuser: Bringing Long Context to Diffusion World Models</a></h3>
+    <p class="authors"><b>N. Savov</b>, N. Kazemi, D. Zhang, D. P. Paudel, X. Wang, L. Van Gool</p>
+    <p class="venue">NeurIPS 2025</p>
+    <p class="desc">Diffusion world models produce high-fidelity frames but only see a short window of history. StateSpaceDiffuser couples them with a state-space model that carries long-term memory, keeping generated content consistent over long rollouts.</p>
+  </div>
+</article>
+
+<article class="pub first">
+  <div class="thumb"><img src="images/genieredux.gif" alt="" loading="lazy" onerror="this.remove()"></div>
+  <div>
+    <h3><a href="https://insait-institute.github.io/GenieRedux/">Exploration-Driven Generative Interactive Environments</a></h3>
+    <p class="authors"><b>N. Savov</b>, N. Kazemi, M. Mahdi, D. P. Paudel, X. Wang, L. Van Gool</p>
+    <p class="venue">CVPR 2025</p>
+    <p class="desc">A cost-efficient framework for training world models across many environments: exploration agents collect diverse interaction data in virtual environments instead of relying on expensive human demonstrations.</p>
+  </div>
+</article>
+
+<article class="pub">
+  <div class="thumb"><img src="images/routeformer.png" alt="" loading="lazy" onerror="this.remove()"></div>
+  <div>
+    <h3><a href="https://meakbiyik.com/routeformer/">Leveraging Driver Field-of-View for Multimodal Ego-Trajectory Prediction</a></h3>
+    <p class="authors">M. E. Akbiyik, <b>N. Savov</b>, D. P. Paudel, N. Popovic, C. Vater, O. Hilliges, L. Van Gool, X. Wang</p>
+    <p class="venue">ICLR 2025</p>
+    <p class="desc">Predicts a vehicle's future trajectory by combining scene context with the driver's gaze and field of view,.</p>
+  </div>
+</article>
+
+<article class="pub first">
+  <div class="thumb"><img src="images/genie-agent.gif" alt="" loading="lazy" onerror="this.remove()"></div>
+  <div>
+    <h3><a href="https://arxiv.org/abs/2409.06445">Learning Generative Interactive Environments By Trained Agent Exploration</a></h3>
+    <p class="authors">N. Kazemi*, <b>N. Savov*</b>, D. P. Paudel, L. Van Gool (* equal contribution)</p>
+    <p class="venue">NeurIPS Workshops 2024</p>
+    <p class="desc">A Genie-based model that learns playable, interactive environments from video. Instead of random actions, training data is gathered by a reinforcement-learning agent that explores the environment, which yields more diverse and informative interactions.</p>
+  </div>
+</article>
+
+<article class="pub">
+  <div class="thumb"><img src="images/deepfake.png" alt="" loading="lazy" onerror="this.remove()"></div>
+  <div>
+    <h3><a href="https://arxiv.org/abs/2010.11844">Spatio-Temporal Features for Generalized Detection of Deepfake Videos</a></h3>
+    <p class="authors">I. Ganiyusufoglu, L. M. Ngô, <b>N. Savov</b>, S. Karaoglu, T. Gevers</p>
+    <p class="venue">arXiv 2020</p>
+    <p class="desc">Detects deepfake videos using spatio-temporal features that capture how faces move over time, with the goal of generalizing to manipulation methods not seen during training.</p>
+  </div>
+</article>
+
+<article class="pub first">
+  <div class="thumb"><img src="images/age.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+  <div>
+    <h3><a href="https://openaccess.thecvf.com/content_ICCVW_2019/papers/HBU/Savov_Pose_and_Expression_Robust_Age_Estimation_via_3D_Face_Reconstruction_ICCVW_2019_paper.pdf">Pose and Expression Robust Age Estimation via 3D Face Reconstruction from a Single Image</a></h3>
+    <p class="authors"><b>N. Savov</b>, M. L. Ngô, S. Karaoglu, H. Dibeklioglu, T. Gevers</p>
+    <p class="venue">ICCV Workshops 2019</p>
+    <p class="desc">Estimates a person's age from a single face image by first reconstructing the face in 3D, making the estimate robust to head pose and facial expression.</p>
+  </div>
+</article>
+
+<footer>© 2026 Nedko Savov</footer>
+
+</main>
+<script>
+document.querySelector(".theme").onclick = function () {
+  var r = document.documentElement;
+  var dark = (r.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
+  r.dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem("theme", r.dataset.theme); } catch (e) {}
+};
+</script>
+</body>
+</html>
